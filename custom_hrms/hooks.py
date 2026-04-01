@@ -247,3 +247,25 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Fixtures
+# --------
+fixtures = [
+    {
+        "dt": "DocType",
+        "filters": [
+            ["name", "in", [
+                "Candidate Professional Experience Custom",
+                "Candidate Education Custom",
+                "Candidate Certifications Custom",
+                "Candidate Languages Custom"
+            ]]
+        ]
+    },
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["dt", "in", ["Job Applicant"]]
+        ]
+    }
+]
