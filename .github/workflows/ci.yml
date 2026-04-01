@@ -89,10 +89,14 @@ jobs:
       - name: Install
         working-directory: /home/runner/frappe-bench
         run: |
+          bench get-app erpnext --branch version-15
+          bench get-app hrms --branch version-15
           bench get-app custom_hrms $GITHUB_WORKSPACE
           bench setup requirements --dev
-          bench new-site --db-root-password root --admin-password admin test_site
-          bench --site test_site install-app custom_hrms
+          bench new-site --db-root-password root --admin-password admin test_site \
+            --install-app erpnext \
+            --install-app hrms \
+            --install-app custom_hrms
           bench build
         env:
           CI: 'Yes'
