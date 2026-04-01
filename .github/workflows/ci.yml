@@ -4,11 +4,11 @@ name: CI
 on:
   push:
     branches:
-      - develop
+      - main
   pull_request:
 
 concurrency:
-  group: develop-custom_hrms-${{ github.event.number }}
+  group: main-custom_hrms-${{ github.event.number }}
   cancel-in-progress: true
 
 jobs:
